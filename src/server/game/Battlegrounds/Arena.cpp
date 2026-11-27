@@ -172,8 +172,11 @@ void Arena::AddBot(Creature* bot)
     ObjectGuid guid = bot->GetGUID();
     TeamId teamId = BotDataMgr::GetTeamIdForFaction(bot->GetFaction());
 
+    bool const isInBattleground = IsPlayerInBattleground(guid);
     Battleground::AddBot(bot);
-    PlayerScores.emplace(bot->GetGUID().GetCounter(), new ArenaScore(bot->GetGUID(), teamId));
+    // bot scores live in BotScores (by entry), where UpdateBotScore and the score board look for them
+    if (!isInBattleground)
+        BotScores[bot->GetEntry()] = new ArenaScore(guid, teamId);
 
     if (teamId == TEAM_ALLIANCE) // gold
     {
