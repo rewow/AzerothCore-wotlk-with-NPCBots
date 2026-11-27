@@ -117,6 +117,22 @@ void BattlegroundRV::PostUpdateImpl(uint32 diff)
                     }
                 }
 
+#ifdef USE_CUSTOM_CHANGES
+                // npcbot: the elevators only carry players, lift the bots (and their pets) out of the pits too
+                for (auto const& [botGuid, bgBot] : GetBots())
+                {
+                    if (Creature* bot = GetBgMap()->GetCreature(botGuid))
+                    {
+                        if (bot->GetPositionZ() < 27.0f)
+                            TeleportUnitToNewZ(bot, 28.28f, true);
+
+                        if (Unit* botPet = bot->GetBotsPet())
+                            if (botPet->GetPositionZ() < 27.0f)
+                                TeleportUnitToNewZ(botPet, 28.28f, true);
+                    }
+                }
+
+#endif
                 // fix ground on elevators (so aoe spells can be casted there)
                 {
                     uint32 objects[2] = { BG_RV_OBJECT_ELEVATOR_1, BG_RV_OBJECT_ELEVATOR_2 };

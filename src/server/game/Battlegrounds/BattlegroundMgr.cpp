@@ -51,6 +51,12 @@
 #include "WorldStateDefines.h"
 #include <unordered_map>
 
+#ifdef USE_CUSTOM_CHANGES
+// npcbot
+#include "botwanderful.h"
+//end npcbot
+#endif
+
 bool BattlegroundTemplate::IsArena() const
 {
     return BattlemasterEntry->type == MAP_ARENA;
@@ -381,9 +387,32 @@ Battleground* BattlegroundMgr::CreateNewBattleground(BattlegroundTypeId original
     BattlegroundTypeId bgTypeId = GetRandomBG(originalBgTypeId, bracketEntry->minLevel);
 
 #ifdef USE_CUSTOM_CHANGES
-    // always nagrand skirm
-    if (originalBgTypeId == 6)
-        bgTypeId = BATTLEGROUND_NA;
+    // npcbot arena skirmish: a random arena whose map has npcbot spawn wander nodes, so the wandering
+    // bots that join it have a way round it (was: always nagrand); any arena when none has them
+    if (originalBgTypeId == BATTLEGROUND_AA && !isRated)
+    {
+        if (BattlegroundTemplate const* allArenas = GetBattlegroundTemplateByTypeId(originalBgTypeId))
+        {
+            std::vector<BattlegroundTypeId> ids;
+            std::vector<double> weights;
+            for (int32 mapId : allArenas->BattlemasterEntry->mapid)
+            {
+                if (mapId == -1)
+                    break;
+
+                BattlegroundTemplate const* arena = GetBattlegroundTemplateByMapId(mapId);
+                if (arena && arena->MinLevel <= bracketEntry->minLevel &&
+                    WanderNode::FindInMapWPs(mapId, [](WanderNode const* wp) { return wp->HasFlag(BotWPFlags::BOTWP_FLAG_SPAWN); }))
+                {
+                    ids.push_back(arena->Id);
+                    weights.push_back(arena->Weight);
+                }
+            }
+
+            if (!ids.empty())
+                bgTypeId = *Acore::Containers::SelectRandomWeightedContainerElement(ids, weights);
+        }
+    }
     //LOG_INFO("server.loading", "CreateNewBG: {} originalBgTypeId: {}", std::to_string(bgTypeId), std::to_string(originalBgTypeId));
 
 #endif

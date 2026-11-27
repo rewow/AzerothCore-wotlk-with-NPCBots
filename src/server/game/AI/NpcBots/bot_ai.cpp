@@ -20602,6 +20602,17 @@ void bot_ai::OnBotEnterBattleground()
         SetBotCommandState(BOT_COMMAND_STAY);
         if (startNode)
         {
+#ifdef USE_CUSTOM_CHANGES
+            // An arena bot was spawned at a node of the arena template's map (nagrand), not of the arena it
+            // plays: start from this map's node, else its home map stays nagrand and it hearthstones away
+            if (bg->isArena())
+            {
+                _travel_node_cur = startNode;
+                _travel_node_last = nullptr;
+                homepos.Relocate(startNode);
+            }
+
+#endif
             if (TempSummon* wpc = me->GetMap()->SummonCreature(VISUAL_WAYPOINT, *startNode, nullptr, 1000))
             {
                 wpc->SetTempSummonType(TEMPSUMMON_TIMED_DESPAWN);
