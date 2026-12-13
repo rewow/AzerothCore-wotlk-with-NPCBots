@@ -419,7 +419,7 @@ inline void Battleground::_ProcessResurrect(uint32 diff)
                             Creature* bot = const_cast<Creature*>(cbot);
                             ASSERT(bot->IsInWorld());
                             if (!sh)
-                                sh = bot->GetMap()->GetCreature(guid);
+                                sh = bot->GetMap()->GetCreature(guideGuid);
                             if (sh)
                             {
                                 if (bot->GetExactDist(sh) > 15.0f)
