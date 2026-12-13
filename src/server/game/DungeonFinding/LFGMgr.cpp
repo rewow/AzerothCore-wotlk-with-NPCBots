@@ -872,12 +872,14 @@ namespace lfg
                 }
             }
         };
-        LfgRoleCheck& roleCheck = RoleChecksStore[gguid];
         //end npcbot
 
         if (grp)                                               // Begin rolecheck
         {
             LfgDungeonSet roleCheckDungeons = dungeons;
+            //npcbot
+            LfgRoleCheck& roleCheck = RoleChecksStore[gguid];
+            //end npcbot
             if (rDungeonId)
             {
                 dungeons.clear();
