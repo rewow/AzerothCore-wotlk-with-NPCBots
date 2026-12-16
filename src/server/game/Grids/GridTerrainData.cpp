@@ -17,9 +17,18 @@ GridTerrainData::GridTerrainData()
 TerrainMapDataReadResult GridTerrainData::Load(std::string const& mapFileName)
 {
     // Check if file exists, we do this first as we need to
-    // differentiate between file existing and any other file errors
-    if (!std::filesystem::exists(mapFileName))
-        return TerrainMapDataReadResult::NotFound;
+    // differentiate between file existing and any other file errors.
+    // The error_code overload: the throwing one throws for any error but a missing
+    // file, and nothing up the map update thread catches it
+    std::error_code error;
+    if (!std::filesystem::exists(mapFileName, error))
+    {
+        if (!error)
+            return TerrainMapDataReadResult::NotFound;
+
+        LOG_ERROR("maps", "Map file '{}' could not be checked: {} ({})", mapFileName, error.message(), error.value());
+        return TerrainMapDataReadResult::ReadError;
+    }
 
     // Start the input stream and check for any errors
     std::ifstream fileStream(mapFileName, std::ios::binary);
