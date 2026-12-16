@@ -62,6 +62,30 @@ if(TOOLS_BUILD)
   endif()
 endif()
 
+# Fork: WITH_LUA - Lua through mod-ale (cloned into modules/mod-ale on the first configure, as the
+# modules this repo does not track) and the custom world boss (modules/mod-custom-world-boss: its
+# .lua for the worldserver's lua_scripts/ and its creatures' sql). OFF (the default) leaves both
+# out of the build: no subdirectory (DISABLED_AC_MODULES), no module (GetModuleSourceList), so no
+# lualib, no Lua script and no module sql. Set before the module lists below.
+option(WITH_LUA "Build with Lua (mod-ale) and the custom world boss" 0)
+set(LUA_AC_MODULES mod-ale mod-custom-world-boss)
+set(LUA_ENGINE_REPOSITORY "https://github.com/azerothcore/mod-ale.git")
+if(WITH_LUA)
+  if(NOT EXISTS "${CMAKE_SOURCE_DIR}/modules/mod-ale")
+    find_package(Git REQUIRED)
+    message(STATUS "WITH_LUA: cloning ${LUA_ENGINE_REPOSITORY} into modules/mod-ale")
+    execute_process(
+      COMMAND "${GIT_EXECUTABLE}" clone --quiet "${LUA_ENGINE_REPOSITORY}" "${CMAKE_SOURCE_DIR}/modules/mod-ale"
+      RESULT_VARIABLE LUA_ENGINE_CLONE_RESULT)
+    if(NOT LUA_ENGINE_CLONE_RESULT EQUAL 0)
+      message(FATAL_ERROR "WITH_LUA: cloning mod-ale failed (${LUA_ENGINE_CLONE_RESULT}) - clone it into "
+                          "modules/mod-ale by hand, or configure with -DWITH_LUA=0")
+    endif()
+  endif()
+else()
+  list(APPEND DISABLED_AC_MODULES ${LUA_AC_MODULES})
+endif()
+
 # Build a list of all script modules when -DSCRIPT="custom" is selected
 GetScriptModuleList(SCRIPT_MODULE_LIST)
 foreach(SCRIPT_MODULE ${SCRIPT_MODULE_LIST})

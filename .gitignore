@@ -11,6 +11,8 @@
 !/modules/CMakeLists.txt
 !/modules/*.h
 !/modules/*.cmake
+# fork: the custom world boss module (WITH_LUA)
+!/modules/mod-custom-world-boss/
 /build*/
 /var/*
 !/var/build/.gitkeep

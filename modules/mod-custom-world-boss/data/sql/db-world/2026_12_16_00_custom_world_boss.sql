@@ -1,9 +1,9 @@
--- The creatures of the custom world boss event (customWorldboss.lua in
+-- The creatures of the custom world boss event (lua_scripts/customWorldboss.lua next to this, from
 -- github.com/ornfelt/azerothcore_lua_scripts, lua/Acore_eventScripts): the boss, add and Chromie
--- NPCs of its 7 encounters and Amber Haze, with their models, gear, gossip and immunities.
--- The creatures only: the event itself (.startevent / .stopevent, the boss spells, the scores) needs
--- Eluna (mod-eluna) and the .lua in the lua_scripts dir. Re-applicable (DELETE + INSERT); the same as
--- that repo's database/world/customWorldboss.sql, removed by its customWorldboss-down.sql.
+-- NPCs of its 7 encounters and Amber Haze, with their models, gear, gossip and immunities. A module
+-- sql: the updater applies it only when this module is built (WITH_LUA). Re-applicable (DELETE +
+-- INSERT); the same as that repo's database/world/customWorldboss.sql, removed by its
+-- customWorldboss-down.sql.
 DELETE FROM `creature_template` WHERE `entry` IN
 (1112001,1112002,1112003,1112011,1112012,1112013,1112021,1112022,1112023,1112031,1112032,1112033,1112041,1112042,1112043,1112051,1112052,1112053,1112061,1112062,1112063,1112999);
 DELETE FROM `npc_text` WHERE `ID` IN (91101,91102,91111,91112,91113,91114,91115,91116,91117);

@@ -161,6 +161,12 @@ else()
   message("* Use custom changes              : No")
 endif()
 
+if( WITH_LUA )
+  message("* Build with Lua (mod-ale)        : Yes - and the custom world boss")
+else()
+  message("* Build with Lua (mod-ale)        : No (default)")
+endif()
+
 # MariaDB (Connector/C) client library support, only as part of the custom changes on Linux
 # and only when the found client headers are MariaDB's (mariadb_version.h ships only with those)
 if( USE_CUSTOM_CHANGES AND CMAKE_SYSTEM_NAME STREQUAL "Linux" AND EXISTS "${MYSQL_INCLUDE_DIR}/mariadb_version.h" )
