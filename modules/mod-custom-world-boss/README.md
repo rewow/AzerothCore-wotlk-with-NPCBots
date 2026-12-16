@@ -4,7 +4,8 @@ The custom world boss event of
 [azerothcore_lua_scripts](https://github.com/ornfelt/azerothcore_lua_scripts)
 (`lua/Acore_eventScripts/customWorldboss.lua`, by 55Honey) as a module of this fork, built only with
 `-DWITH_LUA=1` (default off), which also clones [mod-ale](https://github.com/azerothcore/mod-ale), the
-Lua engine, into `modules/mod-ale`:
+Lua engine, into `modules/mod-ale` (`LUA_ENGINE_REPOSITORY` and `LUA_ENGINE_REF`, a pin, in
+`conf/dist/config.cmake`):
 
 - `lua_scripts/customWorldboss.lua` - copied into the worldserver's `lua_scripts/` at build time
   (Windows: `build/bin/<config>/lua_scripts`) and on install;
