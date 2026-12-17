@@ -4,16 +4,17 @@
 # This script is a wrapper around the starter script that provides restart functionality
 # and maintains compatibility with the acore dashboard
 #
-# Usage: simple-restarter <binary> [gdb_file] [config] [syslog] [syserr] [gdb_enabled] [crashes_path]
+# Usage: simple-restarter <binpath> <binfile> [gdb_file] [config] [syslog] [syserr] [gdb_enabled] [crashes_path]
 #
 # Parameters (same as starter):
-#   $1 - Binary to execute (required)
-#   $2 - GDB configuration file (optional)
-#   $3 - Configuration file path (optional)
-#   $4 - System log file (optional)
-#   $5 - System error file (optional)  
-#   $6 - GDB enabled flag (0/1, optional)
-#   $7 - Crashes directory path (optional)
+#   $1 - Binary path (required)
+#   $2 - Binary file name (required)
+#   $3 - GDB configuration file (optional)
+#   $4 - Configuration file path (optional)
+#   $5 - System log file (optional)
+#   $6 - System error file (optional)
+#   $7 - GDB enabled flag (0/1, optional)
+#   $8 - Crashes directory path (optional)
 
 # Get script directory
 CURRENT_PATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

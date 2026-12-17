@@ -35,7 +35,7 @@ menu_items=(
     "install-deps|d|Configure OS dep"
     "pull|u|Update Repository"
     "reset|r|Reset & Clean Repository"
-    "setup-db|r|Install db only"
+    "setup-db|sd|Install db only"
     "compiler|c|Run compiler tool"
     "module|m|Module manager (search/install/update/remove)"
     "client-data|gd|download client data from github repository (beta)"
