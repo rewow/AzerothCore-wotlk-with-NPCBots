@@ -871,6 +871,7 @@ void BattlegroundEY::EventBotCapturedFlag(Creature* bot, uint32 bgObjectType)
     UpdateBotScore(bot, SCORE_FLAG_CAPTURES, 1);
     if (_ownedPointsCount[botteamid] > 0)
         AddPoints(botteamid, BG_EY_FlagPoints[_ownedPointsCount[botteamid] - 1]);
+    CheckVictory();
 }
 //end npcbot
 
