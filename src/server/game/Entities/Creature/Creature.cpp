@@ -4475,7 +4475,7 @@ bool Creature::HasSpellCooldown(uint32 spell_id) const
     else if (bot_pet_AI)
         return !bot_pet_AI->IsSpellReady(sSpellMgr->GetSpellInfo(spell_id)->GetFirstRankSpell()->Id, bot_pet_AI->GetLastDiff(), false);
 
-    return false;
+    return GetSpellHistory()->HasCooldown(spell_id);
 }
 void Creature::AddBotSpellCooldown(uint32 spellId, uint32 cooldown)
 {
